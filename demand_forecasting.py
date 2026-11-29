@@ -220,3 +220,12 @@ def executive_context(data: dict[str, Any], question: str = "") -> str:
         f"Relevant voice-note evidence: {voice_context or 'No matching voice-note transcription found.'}\n\n"
         f"{query_data_evidence(data, question)}"
     )
+
+
+# Streamlit Cloud was initially configured with this module as its main file.
+# Keep that deployment configuration compatible while the canonical entrypoint
+# remains app.py.
+if __name__ == "__main__":
+    from app import main
+
+    main()
