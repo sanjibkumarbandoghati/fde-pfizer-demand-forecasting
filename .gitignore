@@ -1,0 +1,13 @@
+.venv*/
+.agents/
+.claude/
+.vscode/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+*.pyc
+.DS_Store
+*.log
