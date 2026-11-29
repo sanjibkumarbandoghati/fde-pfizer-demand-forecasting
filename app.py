@@ -158,23 +158,17 @@ def render_ai_copilot(data: dict):
         "Ask a plain-language question and get an evidence-led answer.",
         "The copilot combines structured records with translated field notes so leaders can move from signal to decision faster.",
     )
-    api_key = st.text_input(
-        "OpenAI API key",
-        type="password",
-        placeholder="Enter your personal key to enable AI answers",
-        help="Your key is used only for this Streamlit session and is not written to the project files.",
-        key="copilot_openai_api_key",
-    ).strip()
-    if not api_key:
-        try:
-            api_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
-        except st.errors.StreamlitSecretNotFoundError:
-            api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    # Credentials are deployment-managed; never request or display them in
+    # the public UI. Streamlit Cloud supplies this through st.secrets.
+    try:
+        api_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+    except st.errors.StreamlitSecretNotFoundError:
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
     question = st.chat_input("Ask about expiry loss, stock cover, or a SKU…")
     if question:
         st.chat_message("user").write(question)
         if not api_key:
-            st.chat_message("assistant").warning("Add an OpenAI API key above to enable AI answers. The evidence dashboard remains usable without it.")
+            st.chat_message("assistant").warning("The AI copilot is not configured for this deployment. The evidence dashboard remains usable without it.")
             return
         with st.chat_message("assistant"):
             with st.spinner("Analysing verified supply-chain data…"):
